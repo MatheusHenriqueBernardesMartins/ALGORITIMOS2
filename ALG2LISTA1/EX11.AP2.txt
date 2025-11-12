@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+float calculaMedia(float n1, float n2, float n3, char tipo) {
+    float media;
+
+    if (tipo == 'A' || tipo == 'a') {
+        // Média aritmética
+        media = (n1 + n2 + n3) / 3.0;
+    } else if (tipo == 'P' || tipo == 'p') {
+        // Média ponderada (pesos 5, 3 e 2)
+        media = (n1 * 5 + n2 * 3 + n3 * 2) / 10.0;
+    } else {
+        printf("Tipo de media invalido!\n");
+        media = -1; 
+    }
+
+    return media;
+}
+
+int main() {
+    float nota1, nota2, nota3, resultado;
+    char letra;
+
+    printf("Digite as tres notas: ");
+    scanf("%f %f %f", &nota1, &nota2, &nota3);
+
+    printf("Digite 'A' para media aritmetica ou 'P' para media ponderada: ");
+    scanf(" %c", &letra); // o espaço antes de %c ignora ENTER anterior
+
+    resultado = calculaMedia(nota1, nota2, nota3, letra);
+
+    if (resultado != -1)
+        printf("A media do aluno eh: %.2f\n", resultado);
+
+    return 0;
+}
+

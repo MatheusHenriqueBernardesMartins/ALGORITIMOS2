@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+float calcular(float num1, float num2, char simbolo) {
+    float resultado;
+
+    switch (simbolo) {
+        case '+':
+            resultado = num1 + num2;
+            break;
+        case '-':
+            resultado = num1 - num2;
+            break;
+        case '*':
+            resultado = num1 * num2;
+            break;
+        case '/':
+            if (num2 != 0)
+                resultado = num1 / num2;
+            else {
+                printf("Erro: divisao por zero!\n");
+                return 0;
+            }
+            break;
+        default:
+            printf("Operacao invalida!\n");
+            return 0;
+    }
+
+    return resultado;
+}
+
+int main() {
+    float a, b;
+    char op;
+
+    printf("Digite o primeiro numero: ");
+    scanf("%f", &a);
+    printf("Digite o segundo numero: ");
+    scanf("%f", &b);
+    printf("Digite a operacao (+, -, *, /): ");
+    scanf(" %c", &op);
+
+    float resultado = calcular(a, b, op);
+    printf("Resultado: %.2f\n", resultado);
+
+    return 0;
+}

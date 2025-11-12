@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+void consumoCarro(float distancia, float litros) {
+    float consumo = distancia / litros;
+
+    printf("Consumo: %.2f km/l\n", consumo);
+
+    if (consumo < 8)
+        printf("Venda o carro!\n");
+    else if (consumo <= 14)
+        printf("Econômico!\n");
+    else
+        printf("Super econômico!\n");
+}
+
+int main() {
+    float km, litros;
+
+    printf("Digite a distância percorrida (em km): ");
+    scanf("%f", &km);
+
+    printf("Digite a quantidade de litros consumidos: ");
+    scanf("%f", &litros);
+
+    consumoCarro(km, litros);
+
+    return 0;
+}

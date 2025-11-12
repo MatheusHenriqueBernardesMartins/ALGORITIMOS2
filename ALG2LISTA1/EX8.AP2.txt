@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <math.h> 
+
+float calculaHipotenusa(float a, float b) {
+    float h = sqrt(pow(a, 2) + pow(b, 2));
+    return h;
+}
+
+int main() {
+    float catetoA, catetoB, hipotenusa;
+
+    printf("Digite o valor do cateto A: ");
+    scanf("%f", &catetoA);
+
+    printf("Digite o valor do cateto B: ");
+    scanf("%f", &catetoB);
+
+    hipotenusa = calculaHipotenusa(catetoA, catetoB);
+
+    printf("A hipotenusa eh: %.2f\n", hipotenusa);
+
+    return 0;
+}

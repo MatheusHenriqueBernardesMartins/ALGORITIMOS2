@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+// Função para verificar se os lados formam um triângulo
+int formaTriangulo(float a, float b, float c) {
+    if (a < b + c && b < a + c && c < a + b)
+        return 1; 
+    else
+        return 0; 
+}
+
+// Função para determinar o tipo de triângulo
+void tipoTriangulo(float a, float b, float c) {
+    if (a == b && b == c)
+        printf("Triângulo equilátero\n");
+    else if (a == b || a == c || b == c)
+        printf("Triângulo isósceles\n");
+    else
+        printf("Triângulo escaleno\n");
+}
+
+int main() {
+    float a, b, c;
+
+    printf("Digite os três lados do triângulo: ");
+    scanf("%f %f %f", &a, &b, &c);
+
+    if (a <= 0 || b <= 0 || c <= 0) {
+        printf("Os valores devem ser maiores que zero.\n");
+        return 0;
+    }
+
+    if (formaTriangulo(a, b, c)) {
+        printf("Os lados formam um triângulo.\n");
+        tipoTriangulo(a, b, c);
+    } else {
+        printf("Os lados não formam um triângulo.\n");
+    }
+
+    return 0;
+}

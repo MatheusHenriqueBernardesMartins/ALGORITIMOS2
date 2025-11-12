@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+void trianguloCentro(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = i; j < n; j++) {
+            printf(" ");
+        }
+        for (int k = 1; k <= (2 * i - 1); k++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int n;
+
+    printf("Digite o valor de n: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("O valor de n deve ser positivo!\n");
+        return 0;
+    }
+
+    trianguloCentro(n);
+
+    return 0;
+}

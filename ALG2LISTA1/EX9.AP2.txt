@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+// Função que calcula o volume do cilindro
+float volumeCilindro(float raio, float altura) {
+    float pi = 3.141592;
+    float volume = pi * (raio * raio) * altura;
+    return volume;
+}
+
+int main() {
+    float r, h, v;
+
+    printf("Digite o raio do cilindro: ");
+    scanf("%f", &r);
+
+    printf("Digite a altura do cilindro: ");
+    scanf("%f", &h);
+
+    v = volumeCilindro(r, h);
+
+    printf("O volume do cilindro eh: %.2f\n", v);
+
+    return 0;
+}

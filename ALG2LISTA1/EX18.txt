@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int potencia(int x, int z) {
+    int resultado = 1;
+
+    for (int i = 0; i < z; i++) {
+        resultado = resultado * x; 
+    }
+
+    return resultado;
+}
+
+int main() {
+    int x, z;
+
+    printf("Digite o valor de x: ");
+    scanf("%d", &x);
+
+    printf("Digite o valor de z (expoente): ");
+    scanf("%d", &z);
+
+    if (z < 0) {
+        printf("Este programa não calcula potências com expoente negativo.\n");
+        return 0;
+    }
+
+    int resultado = potencia(x, z);
+    printf("%d elevado a %d = %d\n", x, z, resultado);
+
+    return 0;
+}

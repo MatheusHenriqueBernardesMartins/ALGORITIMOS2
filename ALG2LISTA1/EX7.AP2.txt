@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+float celsiusParaFahrenheit(float celsius) {
+    float fahrenheit = celsius * (9.0 / 5.0) + 32.0;
+    return fahrenheit;
+}
+
+int main() {
+    float c, f;
+
+    printf("Digite a temperatura em Celsius: ");
+    scanf("%f", &c);
+
+    f = celsiusParaFahrenheit(c);
+
+    printf("A temperatura em Fahrenheit eh: %.2f\n", f);
+
+    return 0;
+}

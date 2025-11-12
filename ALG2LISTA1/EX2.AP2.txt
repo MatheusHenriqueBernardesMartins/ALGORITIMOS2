@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+void mostrarDataPorExtenso(int dia, int mes, int ano) {
+    // Vetor com os nomes dos meses
+    char *meses[] = {
+        "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+        "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+    };
+
+    // Verifica se o mês é válido
+    if (mes < 1 || mes > 12) {
+        printf("Mês inválido!\n");
+        return;
+    }
+
+    // Exibe a data no formato solicitado
+    printf("%d de %s de %d\n", dia, meses[mes - 1], ano);
+}
+
+int main() {
+    int dia, mes, ano;
+
+    printf("Digite o dia: ");
+    scanf("%d", &dia);
+
+    printf("Digite o mês (em número): ");
+    scanf("%d", &mes);
+
+    printf("Digite o ano: ");
+    scanf("%d", &ano);
+
+    printf("\nData: %02d/%02d/%d\n", dia, mes, ano);
+    printf("Por extenso: ");
+    mostrarDataPorExtenso(dia, mes, ano);
+
+    return 0;
+}

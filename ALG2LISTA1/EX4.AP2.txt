@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <math.h>
+
+int ehQuadradoPerfeito(long long n) {
+    if (n < 0) return 0;
+
+    long long raiz = (long long) llround(sqrt((double)n)); 
+    return (raiz * raiz == n) ? 1 : 0;
+}
+
+int main() {
+    long long numero;
+    printf("Digite um numero: ");
+    if (scanf("%lld", &numero) != 1) return 1;
+
+    if (ehQuadradoPerfeito(numero))
+        printf("%lld é um quadrado perfeito.\n", numero);
+    else
+        printf("%lld não é um quadrado perfeito.\n", numero);
+
+    return 0;
+}
+
