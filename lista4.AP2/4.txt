@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void removerVogais(char *s) {
+    int i, j = 0;
+    char aux[1000];
+
+    for (i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+        if (!(c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||
+              c=='A'||c=='E'||c=='I'||c=='O'||c=='U')) {
+            aux[j++] = c;
+        }
+    }
+    aux[j] = '\0';
+
+    for (i = 0; aux[i] != '\0'; i++)
+        s[i] = aux[i];
+    s[i] = '\0';
+}
+
+int main() {
+    int n;
+    char *str;
+
+    printf("Digite o tamanho da string: ");
+    scanf("%d", &n);
+
+    str = (char *) malloc((n + 1) * sizeof(char));
+
+    printf("Digite a string: ");
+    scanf(" %[^\n]", str);
+
+    removerVogais(str);
+
+    printf("String sem vogais: %s\n", str);
+
+    free(str);
+    return 0;
+}

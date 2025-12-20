@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int bytes, tam, opcao, pos, valor;
+    int *memoria;
+
+    printf("Digite o tamanho da memoria (bytes): ");
+    scanf("%d", &bytes);
+
+    tam = bytes / sizeof(int);
+    memoria = (int *) calloc(tam, sizeof(int));
+
+    do {
+        printf("\n1 - Inserir valor\n2 - Consultar valor\n0 - Sair\n");
+        scanf("%d", &opcao);
+
+        if (opcao == 1) {
+            printf("Posicao: ");
+            scanf("%d", &pos);
+            printf("Valor: ");
+            scanf("%d", &valor);
+            memoria[pos] = valor;
+        }
+        else if (opcao == 2) {
+            printf("Posicao: ");
+            scanf("%d", &pos);
+            printf("Valor armazenado: %d\n", memoria[pos]);
+        }
+    } while (opcao != 0);
+
+    free(memoria);
+    return 0;
+}
