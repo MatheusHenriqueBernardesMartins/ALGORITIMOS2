@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include "mstring.h"
+
+
+int main() {
+char s[100];
+
+
+printf("Digite uma string: ");
+fgets(s, 100, stdin);
+
+
+printf("Tamanho: %d\n", mstrlen(s));
+printf("Vogais: %d\n", mcount_vogais(s));
+
+
+mremove_espacos(s);
+printf("Sem espaços: %s\n", s);
+
+
+mstrupper(s);
+printf("Maiúsculas: %s\n", s);
+
+
+mstrlower(s);
+printf("Minúsculas: %s\n", s);
+
+
+if (meh_palindromo(s))
+printf("É palíndromo\n");
+else
+printf("Não é palíndromo\n");
+
+
+return 0;
+}
