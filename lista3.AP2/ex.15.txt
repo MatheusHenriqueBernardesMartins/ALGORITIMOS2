@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <math.h>
+
+int raizes(float A, float B, float C, float *X1, float *X2) {
+    float delta;
+
+    if (A == 0)
+        return -1;  // não é equação do 2º grau
+
+    delta = B * B - 4 * A * C;
+
+    if (delta < 0) {
+        return 0;   // não existem raízes reais
+    } 
+    else if (delta == 0) {
+        *X1 = -B / (2 * A);
+        *X2 = *X1;
+        return 1;   // uma raiz real
+    } 
+    else {
+        *X1 = (-B + sqrt(delta)) / (2 * A);
+        *X2 = (-B - sqrt(delta)) / (2 * A);
+        return 2;   // duas raízes reais
+    }
+}
+
+int main() {
+    float A, B, C, x1, x2;
+    int qtd;
+
+    printf("Digite A, B e C: ");
+    scanf("%f %f %f", &A, &B, &C);
+
+    qtd = raizes(A, B, C, &x1, &x2);
+
+    if (qtd == -1)
+        printf("A deve ser diferente de zero.\n");
+    else if (qtd == 0)
+        printf("Nao existem raizes reais.\n");
+    else if (qtd == 1)
+        printf("Uma raiz real: %.2f\n", x1);
+    else
+        printf("Duas raizes reais: %.2f e %.2f\n", x1, x2);
+
+    return 0;
+}

@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int somaDobro(int *a, int *b) {
+    *a *= 2;
+    *b *= 2;
+    return *a + *b;
+}
+
+int main() {
+    int A, B;
+
+    printf("Digite A e B: ");
+    scanf("%d %d", &A, &B);
+
+    int soma = somaDobro(&A, &B);
+
+    printf("A = %d, B = %d\n", A, B);
+    printf("Soma dos dobros = %d\n", soma);
+
+    return 0;
+}
